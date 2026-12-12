@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinique Lumen – Dashboard clinique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="dash">
+<div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div><div class="orb o3" aria-hidden="true"></div>
+<div class="shell">
+  <nav class="glass side-nav">
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#fff" fill-opacity=".9"/><path d="M15 8v14M8 15h14" stroke="#1f5eff" stroke-width="3.2" stroke-linecap="round"/></svg>Lumen · Clinique</div>
+    <a class="on" href="#top">Vue d'ensemble</a><a href="#mes-visios" id="navMine">Mes visios</a><a href="#visio">Visio à la demande</a><a href="#planning">Planning</a><a href="#agents">Agents IA</a><a href="#messagerie" id="navMsg">Messagerie</a><a href="#horaires">Horaires</a>
+    <div class="note"><strong id="uname">…</strong><br><span id="urole"></span><br><button type="button" class="lbtn" id="logout" style="margin-top:10px">Déconnexion</button></div>
+  </nav>
+  <main class="content" id="top">
+    <header class="dhead">
+      <div><div class="sub"><span id="today"></span> · <span class="tag-test">Version fonctionnelle · test</span></div><h1 id="headline">Chargement…</h1></div>
+    </header>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="glass pad" id="mes-visios"><div class="sh"><h2>Mes visios</h2><span>Patients qui vous attendent et visios du jour</span></div><div id="mine" class="mine-list"></div></section>
+
+    <div class="two">
+      <section class="glass pad" id="visio"><div class="sh"><h2>Visio à la demande · file d'attente</h2><span class="ok">Triage par l'agent Accueil</span></div><div id="queue"></div></section>
+      <section class="glass pad"><div class="sh"><h2>Journal des agents</h2><span class="live"><i></i>en direct</span></div><div id="log" class="log"></div></section>
+    </div>
+
+    <section class="glass pad" id="planning">
+      <div class="sh"><h2>Planning des médecins</h2>
+        <div class="legend"><span><i style="background:#3d7bff"></i>Cabinet</span><span><i style="background:#14b89f"></i>Visio</span><span><i style="background:rgba(255,255,255,.08)"></i>Libre</span></div>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="scroll"><div class="plan" id="plan"></div></div>
+    </section>
+
+    <section id="agents"><div class="sh"><h2>Agents IA</h2><span>Règles automatiques côté serveur · prêts à être branchés sur Claude</span></div><div class="agents" id="agentList"></div></section>
+
+    <div class="two">
+      <section class="glass pad" id="messagerie"><div class="sh"><h2>Messagerie patients</h2><span id="msgHint"></span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:14px"><div class="thread" id="threads" style="flex:1 1 200px"></div>
+        <div style="flex:2 1 280px;display:flex;flex-direction:column;gap:10px"><div class="msgs" id="msgs"></div>
+        <form class="send" id="send" hidden><label class="sr" for="msg">Réponse</label><input id="msg" type="text" placeholder="Répondre au patient…" autocomplete="off" maxlength="2000"><button class="btn primary" type="submit">Envoyer</button></form></div></div>
+      </section>
+      <section class="glass pad" id="horaires"><div class="sh"><h2>Horaires de consultation</h2><span>Ils alimentent les créneaux côté patient</span></div><div id="hours" class="hours-ed"></div></section>
+    </div>
+    <p class="foot">Environnement de test · ne pas saisir de vraies données de santé. <a href="../dashboard.html">Voir la démo</a></p>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>window.supabase || document.write('<script src="vendor/supabase.js"><\/script>')</script>
+<script src="js/sb.js"></script>
+<script src="js/clinique.js"></script>
+</body>
+</html>

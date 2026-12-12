@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinique Lumen – Mon espace patient</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="patient.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#1550c9"/><path d="M15 8v14M8 15h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>Clinique Lumen</a>
+  <nav><a class="on" href="#medecins">Prendre rendez-vous</a><a href="#mes-rdv">Mes rendez-vous</a><a href="#messages">Messagerie</a><a href="#notifs">Notifications <span id="nbN"></span></a></nav>
+  <span class="tag-test">Test</span>
+  <div class="me"><span id="ini">…</span><b id="uname"></b></div>
+  <button class="btn ghost" type="button" id="logout">Déconnexion</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="l">
+    <h1 id="hello">Bonjour</h1>
+    <p>Réservez selon le planning réel de chaque médecin, échangez avec eux et consultez en vidéo quand vous en avez besoin.</p>
+    <div class="how">
+      <div><b>Créneaux en direct</b>Ils viennent des horaires saisis par les médecins dans leur dashboard.</div>
+      <div><b>Cabinet ou visio</b>Le mode se choisit à la réservation ; la visio se lance depuis vos rendez-vous.</div>
+      <div><b>Rappels</b>Confirmation immédiate, puis rappel 24 h avant dans vos notifications.</div>
+    </div>
+  </div>
+  <div class="ondemand" id="ondemandBox">
+    <div class="live"><span class="dot"></span>Visio à la demande</div>
+    <div id="odContent" class="loading" style="color:#e3fbf7">Chargement…</div>
+  </div>
+</div></section>
+
+<main class="wrap grid">
+  <section class="list" id="medecins">
+    <div class="head"><h2>Prendre rendez-vous</h2><span>Créneaux libres des prochains jours (heure de Paris)</span></div>
+    <div class="filters" id="filters"></div>
+    <div id="docs" style="display:flex;flex-direction:column;gap:18px"><p class="loading">Chargement des plannings…</p></div>
+  </section>
+  <aside class="side">
+    <section class="card" id="booking"></section>
+    <section class="card" id="mes-rdv"><h2>Mes rendez-vous</h2><div id="appts" class="loading">Chargement…</div></section>
+    <section class="card" id="notifs"><div class="head"><h2>Notifications</h2><button type="button" class="wl" id="readAll">Tout marquer comme lu</button></div><div id="nlist"></div></section>
+    <section class="card" id="messages">
+      <h2>Messagerie</h2>
+      <label class="f">Médecin<select id="mdoc"></select></label>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form class="send" id="send"><label class="sr" for="msg">Votre message</label><input id="msg" type="text" placeholder="Écrire au médecin…" autocomplete="off" maxlength="2000"><button class="btn primary" type="submit">Envoyer</button></form>
+      <p class="hint" style="margin:0">Le médecin répond depuis son dashboard. Pour une urgence, appelez le 15.</p>
+    </section>
+  </aside>
+</main>
+<footer class="foot"><div class="wrap"><span>Version fonctionnelle de test · n'utilisez pas de vraies données médicales</span><a href="../index.html" style="color:#dbe4f5">Voir la démo</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>window.supabase || document.write('<script src="vendor/supabase.js"><\/script>')</script>
+<script src="js/sb.js"></script>
+<script src="js/patient.js"></script>
+</body>
+</html>
