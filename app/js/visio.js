@@ -1,10 +1,10 @@
 /* Téléconsultation : vidéo pair-à-pair (WebRTC), signalisation via Supabase Realtime. */
 (async () => {
-  const { user, profile } = await requireRole(['patient', 'doctor', 'staff']);
+  const { user, profile } = await requireRole(['patient', 'doctor', 'staff', 'admin']);
   const isPatient = profile.role === 'patient';
-  const home = isPatient ? 'patient.html' : 'clinique.html';
+  const home = isPatient ? 'patient.html' : 'pro.html';
   $('backLink').href = home; $('endLink').href = home;
-  $('endLink').textContent = isPatient ? 'Retour à mon espace' : 'Retour au dashboard';
+  $('endLink').textContent = isPatient ? 'Retour à mon espace' : 'Retour à l\'espace pro';
 
   const q = new URLSearchParams(location.search);
   const kind = q.get('req') ? 'req' : q.get('appt') ? 'appt' : null;
@@ -56,7 +56,7 @@
   /* ---------- WebRTC ---------- */
   let pc = null, pending = [], ended = false, screen = null;
   const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
-  const ch = sb.channel('room:' + id, { config: { presence: { key: profile.role + ':' + user.id }, broadcast: { self: false } } });
+  const ch = sb.channel('room:' + id, { config: { private: true, presence: { key: profile.role + ':' + user.id }, broadcast: { self: false } } });
   const send = (event, payload) => ch.send({ type: 'broadcast', event, payload });
 
   function newPc() {
@@ -125,14 +125,14 @@
     if (kind !== 'req' || !isPatient) return;
     if (rec.triage_note || rec.priority) {
       $('triage').hidden = false;
-      $('triage').innerHTML = `<b>Agent Accueil & triage</b><br>Priorité : ${esc(rec.priority || '—')}${rec.triage_note ? '<br>' + esc(rec.triage_note) : ''}`;
+      $('triage').innerHTML = `<b>Pré-tri automatique</b><br>Priorité : ${esc(rec.priority || '—')}${rec.triage_note ? '<br>' + esc(rec.triage_note) : ''}`;
     }
     if (rec.status === 'waiting') { wait('Salle d\'attente', 'Votre demande est dans la file de la clinique. Un médecin va être affecté (validation par l\'équipe, ou automatiquement par l\'agent Visio après 3 minutes). Gardez cette page ouverte.'); setState('En file d\'attente'); }
     else if (rec.status === 'assigned' || rec.status === 'incall') { wait((doctor ? doctor.name : 'Le médecin') + ' va vous rejoindre', 'La vidéo démarrera automatiquement dès son arrivée.'); setState('Médecin affecté'); joinRoom(); }
     else if (rec.status === 'done' || rec.status === 'cancelled') finish('Cette visio est terminée.', false);
   }
   if (kind === 'req') {
-    sb.channel('req-' + id).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'visio_requests', filter: 'id=eq.' + id }, async (p) => {
+    sb.channel('u:' + user.id, { config: { private: true } }).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'visio_requests', filter: 'id=eq.' + id }, async (p) => {
       const was = rec.doctor_id; rec = p.new;
       if (rec.doctor_id && rec.doctor_id !== was) { const { data: d } = await sb.from('doctors').select('*').eq('id', rec.doctor_id).single(); doctor = d; showDoctor(); }
       if (!pc || pc.connectionState !== 'connected') renderWaiting();
@@ -149,7 +149,7 @@
     joinRoom();
   }
 
-  async function markInCall() { if (!isPatient && kind === 'req' && rec.status !== 'incall') await sb.from('visio_requests').update({ status: 'incall' }).eq('id', id); }
+  async function markInCall() { if (!isPatient && kind === 'req' && rec.status !== 'incall') await sb.rpc('visio_state', { p_id: id, p_state: 'incall' }); }
 
   /* ---------- Partage d'écran ---------- */
   $('bScreen').onclick = async () => {
@@ -166,7 +166,7 @@
 
   /* ---------- Discussion ---------- */
   function addChat(name, text, me) {
-    $('chat').insertAdjacentHTML('beforeend', `<div class="bub ${me ? 'me' : 'doc'}"><b style="display:block;font-size:12px">${esc(name)}</b>${esc(text)}<time>${esc(fmtTime(new Date()))}</time></div>`);
+    $('chat').insertAdjacentHTML('beforeend', `<div class="bub ${me ? 'mine' : ''}"><b style="display:block;font-size:12px">${esc(name)}</b>${esc(text)}<time>${esc(fmtTime(new Date()))}</time></div>`);
     $('chat').scrollTop = 1e6;
   }
   $('chatForm').onsubmit = (e) => {
@@ -182,8 +182,8 @@
     if (pc) pc.close(); if (local) local.getTracks().forEach((t) => t.stop()); if (screen) screen.getTracks().forEach((t) => t.stop());
     $('endText').textContent = text; $('ended').hidden = false; setState('Terminée');
     if (mine) {
-      if (kind === 'req') await sb.from('visio_requests').update({ status: 'done' }).eq('id', id);
-      else if (!isPatient) await sb.from('appointments').update({ status: 'done' }).eq('id', id);
+      const { error } = await sb.rpc('visio_state', { p_id: id, p_state: 'done' });
+      if (error) toast(errMsg(error), true);
     }
     setTimeout(() => sb.removeChannel(ch), 500);
   }

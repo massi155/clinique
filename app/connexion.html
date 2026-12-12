@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connexion — Clinique Lumen</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f62d6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ui.css">
+<style>
+.auth{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr}
+.auth .l{background:linear-gradient(160deg,#0f62d6,#083f8f);color:#fff;padding:56px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.auth .l h1{color:#fff;max-width:460px}.auth .l p{color:#d7e4fb;max-width:460px}
+.auth .l ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:12px}
+.auth .l li{display:flex;gap:10px;align-items:flex-start;color:#eaf1fe}
+.auth .r{display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.auth .box{width:min(440px,100%)}
+@media (max-width:900px){.auth{grid-template-columns:1fr}.auth .l{display:none}}
+</style>
+</head>
+<body>
+<main class="auth">
+  <section class="l" aria-hidden="true">
+    <h1>Votre santé, simplement.</h1>
+    <p>Un seul compte pour prendre rendez-vous, échanger avec vos médecins et consulter en visio.</p>
+    <ul id="perks"></ul>
+  </section>
+  <section class="r">
+    <div class="box stack-lg">
+      <div class="alert warn" id="pendingBook" hidden></div>
+      <div class="alert bad" id="susp" hidden>Ce compte est suspendu. Contactez la clinique.</div>
+      <div class="tabs" role="tablist" style="margin-bottom:0">
+        <button role="tab" id="tLogin" aria-selected="true" aria-controls="login">Se connecter</button>
+        <button role="tab" id="tSignup" aria-selected="false" aria-controls="signup">Créer un compte</button>
+      </div>
+
+      <form id="login" class="stack" role="tabpanel" aria-labelledby="tLogin" novalidate>
+        <h2>Bon retour parmi nous</h2>
+        <div class="field"><label for="le">E-mail</label><input class="input" id="le" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="lp">Mot de passe</label><input class="input" id="lp" type="password" autocomplete="current-password" required></div>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn lg block" type="submit" id="lbtn">Se connecter</button>
+        <button type="button" class="link small" id="forgot" style="align-self:center">Mot de passe oublié ?</button>
+      </form>
+
+      <form id="signup" class="stack" role="tabpanel" aria-labelledby="tSignup" hidden novalidate>
+        <h2>Créer votre compte</h2>
+        <div class="choices" id="kinds">
+          <label class="choice"><input type="radio" name="kind" value="patient" checked><span><b>Je suis patient</b><br><span class="small muted">Prendre et gérer mes rendez-vous.</span></span></label>
+          <label class="choice"><input type="radio" name="kind" value="pro"><span><b>Je suis professionnel de la clinique</b><br><span class="small muted">Médecin ou accueil. Compte validé par un administrateur.</span></span></label>
+        </div>
+        <div class="field"><label for="sn">Nom complet</label><input class="input" id="sn" autocomplete="name" required maxlength="80" placeholder="Ex. Camille Laurent"></div>
+        <div class="form-grid">
+          <div class="field"><label for="se">E-mail</label><input class="input" id="se" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="sph">Téléphone <span class="muted">(facultatif)</span></label><input class="input" id="sph" type="tel" autocomplete="tel" maxlength="20"></div>
+        </div>
+        <div class="field"><label for="sp">Mot de passe</label><input class="input" id="sp" type="password" autocomplete="new-password" minlength="8" required aria-describedby="sph2"><span class="hint" id="sph2">8 caractères minimum, avec au moins une lettre et un chiffre.</span></div>
+        <div id="proBox" class="stack" hidden>
+          <div class="seg" role="radiogroup" aria-label="Fonction">
+            <label><input type="radio" name="srole" value="doctor" checked><span>Médecin</span></label>
+            <label><input type="radio" name="srole" value="staff"><span>Accueil / secrétariat</span></label>
+          </div>
+          <div id="docBox" class="stack">
+            <div class="field"><label for="sd">Votre fiche médecin</label><select class="select" id="sd"></select></div>
+            <div id="newDoc" class="stack" hidden>
+              <div class="field"><label for="ss">Spécialité</label><select class="select" id="ss"></select></div>
+              <label class="check"><input id="sv" type="checkbox" checked>Je consulte aussi en visio</label>
+            </div>
+          </div>
+          <div class="alert">Votre compte sera <b>&nbsp;en attente&nbsp;</b> jusqu'à sa validation par un administrateur de la clinique. Vous serez prévenu(e) dans l'application.</div>
+        </div>
+        <label class="check"><input type="checkbox" id="cgu" required><span class="small">J'accepte que mes données soient traitées pour la gestion de mes rendez-vous. Version de démonstration : n'entrez pas de vraies données de santé.</span></label>
+        <p class="err" id="serr" role="alert"></p>
+        <button class="btn lg block" type="submit" id="sbtn">Créer mon compte</button>
+      </form>
+
+      <form id="reset" class="stack" hidden novalidate>
+        <h2>Nouveau mot de passe</h2>
+        <div class="field"><label for="np">Nouveau mot de passe</label><input class="input" id="np" type="password" autocomplete="new-password" minlength="8" required></div>
+        <p class="err" id="rerr" role="alert"></p>
+        <button class="btn lg block" type="submit">Enregistrer</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/sb.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

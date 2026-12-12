@@ -1,41 +1,51 @@
-# Clinique — version fonctionnelle
+# Clinique Lumen — plateforme de prise de rendez-vous
 
-Application de clinique en ligne : prise de rendez-vous selon le planning réel des médecins, visio à la demande, messagerie patient ↔ médecin et dashboard Glassmorphism où des agents organisent les rendez-vous.
+Plateforme médicale complète, inspirée des grands services de prise de RDV en ligne : recherche de médecins, réservation en temps réel, espace patient, espace médecin, administration, messagerie et téléconsultation.
 
-- **En ligne :** https://massi155.github.io/clinique/ (redirige vers `app/`)
-- **Maquette de départ (version test, sans serveur) :** dépôt séparé [massi155/test-clinique](https://github.com/massi155/test-clinique), en ligne sur https://massi155.github.io/test-clinique/
+- **En ligne :** https://clinique-gules.vercel.app (et https://massi155.github.io/clinique/)
+- **Maquette de départ (sans serveur) :** dépôt [massi155/test-clinique](https://github.com/massi155/test-clinique)
 
-> Environnement de **test** : ne saisissez pas de vraies données de santé (l'hébergement n'est pas certifié HDS).
+> **Version de démonstration.** Les médecins, adresses et tarifs sont **fictifs**. L'hébergement n'est pas certifié HDS : n'y saisissez pas de vraies données de santé.
 
-## Ce qui fonctionne
+## Pages
 
-- **Comptes** patient et personnel de la clinique (médecin ou accueil). L'inscription du personnel demande le code de la clinique.
-- **Prise de RDV** sur les créneaux calculés à partir des horaires de chaque médecin (modifiables dans le dashboard), au cabinet ou en visio, avec annulation et liste d'attente.
-- **Visio à la demande** : salle d'attente, triage automatique, affectation par l'équipe, puis vraie vidéo entre le patient et le médecin (WebRTC pair-à-pair), chat et partage d'écran.
-- **Messagerie** patient ↔ médecin et **notifications**.
-- **Dashboard Glassmorphism** en temps réel : chiffres du jour, file d'attente, planning, journal et interrupteurs des agents.
+| Page | Pour qui | Contenu |
+|---|---|---|
+| `app/index.html` | Tout le monde | Recherche instantanée (spécialité, nom, symptôme, ville, « autour de moi »), autocomplétion, filtres (disponibilité, visio, secteur 1), tri, cartes médecins avec créneaux |
+| `app/medecin.html?id=` | Tout le monde | Profil (présentation, diplômes, expérience, langues, tarifs, adresse, horaires), calendrier de créneaux, réservation guidée, favoris, alerte « créneau plus tôt », signalement |
+| `app/connexion.html` | Tout le monde | Connexion, inscription patient ou professionnel, mot de passe oublié |
+| `app/patient.html` | Patients | Tableau de bord, prochain RDV, RDV à venir / passés (déplacer, annuler, ajouter à l'agenda), visio à la demande, médecins favoris, messagerie, profil, export de ses données |
+| `app/pro.html` | Médecins, accueil | Journée, agenda jour / semaine / mois, patients et historique, horaires, absences et congés, profil professionnel avec photo, file de visio, messages, statistiques, assistants |
+| `app/admin.html` | Administrateurs | Vue globale, utilisateurs (validation, rôles, suspension), médecins (publication), spécialités, rendez-vous, signalements, journal d'administration |
+| `app/visio.html` | Participants | Téléconsultation vidéo (WebRTC), chat, partage d'écran |
 
-Les données sont dans une base Supabase (Europe, Paris), protégée par des règles d'accès par utilisateur.
+## Architecture
 
-## Les agents (règles côté serveur)
+- **Front-end :** HTML, CSS et JavaScript sans framework ni étape de build (`app/css/ui.css` = design system, `app/js/sb.js` = composants partagés).
+- **Back-end :** Supabase (PostgreSQL, Auth, Realtime, Storage, Edge Functions), région Paris.
+- **Sécurité :** toutes les règles sont appliquées par la base, jamais seulement par l'interface :
+  - Row Level Security sur chaque table ; les écritures sensibles passent par des fonctions `SECURITY DEFINER` qui vérifient le rôle (`book_appointment`, `reschedule_appointment`, `cancel_appointment`, `confirm_appointment`, `admin_*`…) ;
+  - rôles `patient`, `doctor`, `staff` (accueil), `admin` et statuts `active`, `pending`, `suspended` ; un compte professionnel reste sans aucun accès tant qu'un administrateur ne l'a pas validé ;
+  - un médecin ne voit que ses patients et ses RDV ; l'accueil et l'administration voient la clinique ;
+  - canaux temps réel privés (`u:<id>`, `pro`, `room:<id>`) autorisés par la base ;
+  - réservation transactionnelle : verrou par médecin, vérification du créneau côté serveur, index unique anti-doublon ;
+  - journal des actions d'administration (`admin_audit`).
+- **Fuseau horaire :** tous les créneaux sont calculés en heure de Paris (changement d'heure géré).
+- Migrations SQL : `supabase/migrations/` · fonction d'inscription : `supabase/functions/signup/`.
 
-| Agent | Ce qu'il fait |
-|---|---|
-| Planification | Vérifie chaque réservation contre le planning, empêche les doublons, prévient la liste d'attente quand un créneau se libère |
-| Accueil & triage | Analyse le motif d'une demande de visio (mots-clés) : priorité, spécialité, consigne d'urgence |
-| Visio à la demande | Propose le médecin libre le plus adapté ; affecte seul après 3 min sans validation |
-| Rappels | Confirmation à la réservation, rappel 24 h avant (tâche planifiée chaque minute) |
+## Ce qui reste à configurer (hors code)
 
-Ce sont des fonctions et déclencheurs PostgreSQL, pas encore de l'IA. Pour brancher Claude, il faudra une clé API Anthropic et une fonction serveur qui l'appelle pour le triage.
+| Sujet | Où | Pourquoi |
+|---|---|---|
+| Désactiver « Allow public access » du Realtime | Supabase → Project Settings → Realtime | Oblige tous les canaux temps réel à passer par les règles d'accès |
+| Activer la protection contre les mots de passe divulgués | Supabase → Authentication → Sign In / Providers | Refuse les mots de passe connus des fuites |
+| Fournisseur d'e-mails (SMTP) | Supabase → Authentication → SMTP | Sans lui, les e-mails « mot de passe oublié » sont très limités |
+| URL de redirection | Supabase → Authentication → URL Configuration | Ajouter `https://clinique-gules.vercel.app/app/connexion.html` |
+| SMS et e-mails de rappel | Colonnes `email_status` / `sms_status` de `notifications` | Prévu : brancher un fournisseur (ex. Brevo, Twilio) dans une Edge Function |
+| Serveur relais vidéo (TURN) | `app/js/visio.js` (`ICE`) | Sans relais, la visio peut échouer derrière certains pare-feu |
+| Hébergement de données de santé (HDS), RGPD | Hébergeur et contrats | Obligatoire avant d'accueillir de vrais patients en France |
+| Carte interactive | `app/medecin.html` | Un lien OpenStreetMap est fourni ; une carte intégrée demande un fournisseur de tuiles |
 
-## Structure
+## Assistants automatiques
 
-| Dossier | Contenu |
-|---|---|
-| `app/` | Pages de l'application : connexion, espace patient, dashboard clinique, visio |
-| `css/` | Styles partagés (repris de la maquette) |
-
-## Limites
-
-- La visio passe en direct entre les deux navigateurs, sans serveur relais (TURN) : elle peut échouer sur certains réseaux d'entreprise.
-- Pas encore d'envoi réel de SMS ou d'e-mails : les rappels arrivent dans les notifications du site.
+Planification (anti-doublon, liste d'attente), Accueil (pré-tri des demandes de visio par mots-clés), Rappels (24 h avant), Visio (affectation après 3 min). Ce sont des **règles exécutées par la base**, pas de l'IA ; elles se règlent dans l'espace pro (accueil / admin).

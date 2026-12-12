@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Médecin — Clinique Lumen</title>
+<meta name="description" content="Profil, tarifs, horaires et disponibilités du médecin. Prenez rendez-vous en ligne.">
+<meta name="theme-color" content="#0f62d6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ui.css">
+<style>
+.dhead{background:#fff;border-bottom:1px solid var(--line)}
+.dhead .in{max-width:1200px;margin:0 auto;padding:28px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.book{position:sticky;top:84px}
+.facts{display:grid;gap:14px}
+.facts>div{display:flex;gap:12px;align-items:flex-start}
+.facts .ic-w{width:36px;height:36px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;flex:none}
+.price{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.price:last-child{border-bottom:0}
+.wk{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px}
+.wk .off{color:var(--ink-3)}
+.mobile-book{display:none}
+@media (max-width:980px){.book{position:static}.mobile-book{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:44;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;align-items:center}}
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="dhead"><div class="in" id="dHead"><div class="sk" style="width:72px;height:72px;border-radius:20px"></div><div class="stack grow" style="gap:8px"><div class="sk title"></div><div class="sk line" style="width:30%"></div></div></div></div>
+  <div class="page">
+    <div class="split">
+      <div class="stack-lg" id="dBody"><div class="card"><div class="sk block"></div></div></div>
+      <aside class="book" id="bookCol">
+        <div class="card stack">
+          <header><h2 class="grow">Prendre rendez-vous</h2></header>
+          <div class="seg" id="modeSeg" role="radiogroup" aria-label="Type de consultation"></div>
+          <div id="picker"><div class="sk block"></div></div>
+          <div id="waitBox"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="mobile-book" id="mBook"><div class="grow small" id="mNext"></div><a class="btn" href="#bookCol">Prendre RDV</a></div>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/sb.js"></script>
+<script src="js/medecin.js"></script>
+</body>
+</html>
