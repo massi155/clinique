@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinique Lumen – Téléconsultation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+body{background:#0b1426;color:#fff}
+.v{display:flex;flex-wrap:wrap;gap:18px;padding:18px;min-height:100vh}
+.stage{flex:999 1 560px;position:relative;border-radius:24px;overflow:hidden;background:#1b2d4f;min-height:520px}
+.stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1b2d4f}
+.topbar{position:absolute;left:20px;right:20px;top:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;z-index:2}
+.who{background:rgba(11,20,38,.72);border-radius:16px;padding:12px 16px}
+.who b{display:block;font-size:17px}.who span{font-size:13px;color:#c3d0ec}
+.pill{background:rgba(11,20,38,.72);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pill i{width:10px;height:10px;border-radius:50%;background:#ffb020}.pill.ok i{background:#12c2a8}
+.pip{position:absolute;right:20px;bottom:110px;width:min(240px,38%);aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.7);background:#3a4f73;z-index:2}
+.pip video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.pip .off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#c3d0ec;background:#3a4f73;text-align:center;padding:8px}
+.pip .tag{position:absolute;left:8px;bottom:6px;font-size:12px;font-weight:700;background:rgba(11,20,38,.7);padding:3px 8px;border-radius:8px}
+.bar{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;padding:0 12px;z-index:3}
+.bar>div{background:rgba(11,20,38,.82);border-radius:22px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ctl{min-height:52px;padding:0 16px;border-radius:14px;border:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.ctl.off{background:#fff;color:#0b1426}.ctl.end{background:#e5364b}
+.overlay{position:absolute;inset:0;background:rgba(11,20,38,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:32px;z-index:1}
+.overlay h1{font-size:26px;margin:0}.overlay p{color:#c3d0ec;max-width:520px;margin:0}
+.overlay .tri{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;max-width:520px;font-size:14px;text-align:left}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid #3a4f73;border-top-color:#12c2a8;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.panel{flex:1 1 340px;background:#fff;color:var(--ink);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 36px)}
+.panel h2{margin:0;font-size:19px}
+.panel .msgs{flex:1;min-height:240px}
+.end-card{position:absolute;inset:0;background:#0b1426;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;z-index:5}
+</style>
+</head>
+<body>
+<div class="v">
+  <section class="stage" aria-label="Vidéo">
+    <video id="remote" autoplay playsinline></video>
+    <div class="topbar">
+      <div class="who"><b id="otherName">Téléconsultation</b><span id="otherSub"></span></div>
+      <div class="pill" id="state"><i></i><span>Connexion…</span></div>
+    </div>
+    <div class="overlay" id="wait">
+      <div class="spin" aria-hidden="true"></div>
+      <h1 id="waitTitle">Préparation de la visio…</h1>
+      <p id="waitText"></p>
+      <div class="tri" id="triage" hidden></div>
+      <a class="btn ghost" id="backLink" href="#">Retour</a>
+    </div>
+    <div class="pip"><video id="local" autoplay playsinline muted></video><div class="off" id="camOff" hidden>Caméra désactivée</div><span class="tag">Vous</span></div>
+    <div class="bar"><div>
+      <button type="button" class="ctl" id="bMic" aria-pressed="false">Micro</button>
+      <button type="button" class="ctl" id="bCam" aria-pressed="false">Caméra</button>
+      <button type="button" class="ctl" id="bScreen">Partager l'écran</button>
+      <button type="button" class="ctl end" id="bEnd">Raccrocher</button>
+    </div></div>
+    <div class="end-card" id="ended" hidden>
+      <h1>Consultation terminée</h1>
+      <p id="endText">Merci. Vous pouvez fermer cette page.</p>
+      <a class="btn" id="endLink" href="#">Retour à mon espace</a>
+    </div>
+  </section>
+  <aside class="panel">
+    <h2>Discussion pendant la visio</h2>
+    <p class="hint" style="margin:0">Les messages sont transmis en direct à l'autre participant.</p>
+    <div class="msgs" id="chat" aria-live="polite"></div>
+    <form class="send" id="chatForm"><label class="sr" for="chatIn">Message</label><input id="chatIn" autocomplete="off" placeholder="Écrire un message…"><button class="btn" type="submit">Envoyer</button></form>
+  </aside>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>window.supabase || document.write('<script src="vendor/supabase.js"><\/script>')</script>
+<script src="js/sb.js"></script>
+<script src="js/visio.js"></script>
+</body>
+</html>
