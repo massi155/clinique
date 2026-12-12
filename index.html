@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinique Lumen – Prendre rendez-vous</title>
+<meta name="claude:search" content="Site de démonstration d'une clinique médicale : prise de rendez-vous selon le planning des médecins, visio à la demande et messagerie patient-médecin. Un dashboard en style glassmorphism montre des agents IA qui organisent les rendez-vous. Comparable à une plateforme de réservation médicale en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#1550c9"/><path d="M15 8v14M8 15h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>Clinique Lumen</a>
+  <nav><a class="on" href="#medecins">Trouver un médecin</a><a href="#mes-rdv">Mes rendez-vous</a><a href="#messages">Messagerie</a></nav>
+  <a class="btn ghost" href="dashboard.html">Espace clinique</a>
+  <div class="me"><span>CL</span>Camille L.</div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="l">
+    <h1>Vos médecins de la clinique, au cabinet ou en visio.</h1>
+    <p>Réservez selon le planning réel de chaque médecin, échangez avec eux par messagerie et consultez en vidéo quand vous en avez besoin.</p>
+    <form class="search" id="search">
+      <label>Spécialité ou médecin<input id="q" type="text" placeholder="Ex. pédiatre, Dr Benali…"></label>
+      <label>Type de consultation<select id="mode"><option value="all">Cabinet ou visio</option><option value="cabinet">Cabinet</option><option value="visio">Visio</option></select></label>
+      <button class="btn primary" type="submit">Rechercher</button>
+    </form>
+    <div class="how">
+      <div><b>1. Un créneau réel</b>Les disponibilités viennent du planning de chaque médecin.</div>
+      <div><b>2. Cabinet ou visio</b>Vous choisissez le mode de consultation au moment de réserver.</div>
+      <div><b>3. Zéro oubli</b>Confirmation et rappel SMS envoyés par l'assistant de la clinique.</div>
+    </div>
+  </div>
+  <form class="ondemand" id="ondemand">
+    <div class="live"><span class="dot"></span>Visio à la demande · en ligne</div>
+    <div class="big">Un médecin en vidéo, maintenant.</div>
+    <div style="display:flex;align-items:center;gap:12px"><div class="stack" id="online"></div><div id="wait" style="font-size:14px;line-height:1.4;color:#e3fbf7"></div></div>
+    <label class="sr" for="reason">Motif de la visio</label>
+    <textarea id="reason" placeholder="Décrivez votre motif en une phrase (ex. fièvre de mon enfant depuis hier)"></textarea>
+    <button class="go" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></svg>Lancer une visio maintenant</button>
+    <small>L'agent IA d'accueil analyse votre motif et vous oriente vers le médecin libre le plus adapté.</small>
+  </form>
+</div></section>
+
+<main class="wrap grid">
+  <section class="list" id="medecins">
+    <div class="head"><h2>Prendre rendez-vous</h2><span id="range"></span></div>
+    <div class="filters" id="filters"></div>
+    <div id="docs" style="display:flex;flex-direction:column;gap:18px"></div>
+  </section>
+  <aside class="side">
+    <section class="card" id="booking"></section>
+    <section class="card" id="mes-rdv"><h2>Mes rendez-vous</h2><div id="appts"></div></section>
+    <section class="card" id="messages">
+      <div class="head"><h2>Messagerie</h2><span>Dr Sarah Benali</span></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form class="send" id="send"><label class="sr" for="msg">Votre message</label><input id="msg" type="text" placeholder="Écrire au Dr Benali…" autocomplete="off"><button class="btn primary" type="submit">Envoyer</button></form>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Site de démonstration · médecins, créneaux et messages fictifs · « Clinique Lumen » est un nom provisoire</span><button type="button" id="reset">Réinitialiser la démo</button></div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/patient.js"></script>
+</body>
+</html>
