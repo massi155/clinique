@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinique Lumen – Connexion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="auth">
+  <section class="l">
+    <a class="logo" href="../index.html" style="color:#fff"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#fff"/><path d="M15 8v14M8 15h14" stroke="#1550c9" stroke-width="3.2" stroke-linecap="round"/></svg>Clinique Lumen</a>
+    <span class="tag-test">Version fonctionnelle · test</span>
+    <h1>Votre espace santé, relié aux médecins de la clinique.</h1>
+    <p>Les rendez-vous, la messagerie et les visios sont enregistrés pour de vrai et partagés entre tous les appareils.</p>
+    <ul>
+      <li>Patients : prise de RDV, visio à la demande, messagerie.</li>
+      <li>Médecins et accueil : dashboard, planning, agents IA.</li>
+    </ul>
+    <p style="font-size:14px">N'utilisez pas de vraies données médicales : c'est un environnement de test. <a href="../index.html" style="color:#bcd3ff">Voir la démo sans compte</a></p>
+  </section>
+  <section class="r">
+    <div class="box">
+      <div class="tabs2" role="tablist"><button type="button" class="on" data-t="login">Se connecter</button><button type="button" data-t="signup">Créer un compte</button></div>
+
+      <form id="login" class="card" style="display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-size:22px">Connexion</h2>
+        <label class="f">E-mail<input id="le" type="email" autocomplete="email" required></label>
+        <label class="f">Mot de passe<input id="lp" type="password" autocomplete="current-password" required></label>
+        <div class="err" id="lerr" aria-live="polite"></div>
+        <button class="btn primary" type="submit">Se connecter</button>
+      </form>
+
+      <form id="signup" class="card" style="display:flex;flex-direction:column;gap:14px" hidden>
+        <h2 style="font-size:22px">Créer un compte</h2>
+        <div class="radio" role="radiogroup" aria-label="Type de compte">
+          <label><input type="radio" name="kind" value="patient" checked>Patient</label>
+          <label><input type="radio" name="kind" value="clinic">Personnel de la clinique</label>
+        </div>
+        <label class="f">Nom complet<input id="sn" type="text" autocomplete="name" required placeholder="Ex. Camille Laurent"></label>
+        <label class="f">E-mail<input id="se" type="email" autocomplete="email" required></label>
+        <label class="f">Mot de passe<input id="sp" type="password" autocomplete="new-password" minlength="8" required placeholder="8 caractères minimum"></label>
+        <div id="staffBox" hidden style="display:flex;flex-direction:column;gap:14px">
+          <label class="f">Code clinique<input id="sc" type="text" autocomplete="off" placeholder="Fourni par la clinique"></label>
+          <div class="radio" role="radiogroup" aria-label="Fonction">
+            <label><input type="radio" name="srole" value="doctor" checked>Médecin</label>
+            <label><input type="radio" name="srole" value="staff">Accueil</label>
+          </div>
+          <div id="docBox" style="display:flex;flex-direction:column;gap:14px">
+            <label class="f">Votre fiche médecin<select id="sd"></select></label>
+            <div id="newDoc" hidden style="display:flex;flex-direction:column;gap:14px">
+              <label class="f">Spécialité<input id="ss" type="text" placeholder="Ex. Médecin généraliste"></label>
+              <label style="display:flex;gap:8px;align-items:center;font-weight:700;color:var(--muted)"><input id="sv" type="checkbox" checked>Je consulte aussi en visio</label>
+            </div>
+          </div>
+        </div>
+        <div class="err" id="serr" aria-live="polite"></div>
+        <button class="btn primary" type="submit" id="sbtn">Créer mon compte</button>
+        <p class="hint" style="margin:0">Pas d'e-mail de confirmation en version de test : le compte est actif tout de suite.</p>
+      </form>
+    </div>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>window.supabase || document.write('<script src="vendor/supabase.js"><\/script>')</script>
+<script src="js/sb.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
