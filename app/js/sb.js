@@ -168,9 +168,9 @@ const NOTIF_ICON = { appointment_confirmed: ['check', 'ok'], appointment_new: ['
 function mountHeader({ me, active = '', links, listen }) {
   const role = me && me.profile.role;
   const nav = links || (role === 'patient' ? [['index.html', 'Trouver un médecin', 'search'], ['patient.html', 'Mon espace', 'home']]
-    : role === 'admin' ? [['admin.html', 'Administration', 'shield'], ['pro.html', 'Espace pro', 'steth'], ['index.html', 'Site public', 'search']]
-    : role ? [['pro.html', 'Espace pro', 'steth'], ['index.html', 'Site public', 'search']]
-    : [['index.html', 'Trouver un médecin', 'search']]);
+    : role === 'admin' ? [['admin.html', 'Administration', 'shield'], ['pro.html', 'Dashboard', 'steth'], ['index.html', 'Site public', 'search']]
+    : role ? [['pro.html', 'Dashboard', 'steth'], ['index.html', 'Site public', 'search']]
+    : [['index.html', 'Trouver un médecin', 'search'], ['connexion.html?next=pro.html', 'Espace médecins / Dashboard', 'steth']]);
   const h = document.createElement('header'); h.className = 'top';
   h.innerHTML = `<div class="in">
     <a class="brand" href="index.html"><i>${ic('logo')}</i>Clinique Lumen</a>
