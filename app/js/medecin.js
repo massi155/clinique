@@ -47,7 +47,7 @@ const DEFAULT_MOTIFS = ['Première consultation', 'Consultation de suivi', 'Autr
       </div></section>
     <section class="card"><h2>Tarifs</h2>
       <div class="price"><span>Consultation au cabinet</span><b>${euro(d.price_cabinet)}</b></div>
-      ${d.visio ? `<div class="price"><span>Téléconsultation</span><b>${euro(d.price_visio)}</b></div>` : ''}
+      ${d.visio ? `<div class="price"><span>Téléconsultation</span><b class="free">Gratuite</b></div>` : ''}
       <p class="hint" style="margin-top:10px">${esc(d.sector || '')}${d.accepts_vitale ? ' · Carte Chifa acceptée' : ''}. Tarifs indicatifs de démonstration.</p></section>
     <section class="card"><h2>Adresse et accès</h2>
       <div class="facts"><div><span class="ic-w">${ic('pin')}</span><div><b>${esc(addr || 'Clinique Lumen')}</b>${d.room ? `<p class="small muted">${esc(d.room)}</p>` : ''}
@@ -85,7 +85,7 @@ const DEFAULT_MOTIFS = ['Première consultation', 'Consultation de suivi', 'Autr
       body: `<div class="recap">${docAvatar(d)}<div><b>${esc(d.name)}</b><p class="small muted">${esc(d.specialty)}</p><p class="b" style="margin-top:4px">${ic('cal', 'sm')} ${esc(fmtFull(chosen))}</p></div><button class="link small right" data-close>Changer</button></div>
         <div class="field"><span class="lbl">Type de consultation</span><div class="choices" style="grid-template-columns:${d.visio ? '1fr 1fr' : '1fr'}">
           <label class="choice"><input type="radio" name="bm" value="cabinet" ${mode === 'cabinet' ? 'checked' : ''}><span><b>Au cabinet</b><br><span class="small muted">${euro(d.price_cabinet)}</span></span></label>
-          ${d.visio ? `<label class="choice"><input type="radio" name="bm" value="visio" ${mode === 'visio' ? 'checked' : ''}><span><b>En visio</b><br><span class="small muted">${euro(d.price_visio)}</span></span></label>` : ''}</div></div>
+          ${d.visio ? `<label class="choice"><input type="radio" name="bm" value="visio" ${mode === 'visio' ? 'checked' : ''}><span><b>En visio</b><br><span class="small free">Gratuite</span></span></label>` : ''}</div></div>
         <div class="field"><label for="bMotif">Motif de consultation</label><select class="select" id="bMotif" required><option value="">Choisissez un motif</option>${motifs.map((x) => `<option>${esc(x)}</option>`).join('')}<option value="__autre">Autre</option></select>
           <input class="input" id="bMotif2" maxlength="120" placeholder="Précisez le motif" hidden></div>
         <div class="field"><span class="lbl">Avez-vous déjà consulté ce médecin ?</span><div class="seg"><label><input type="radio" name="bf" value="0" checked><span>Oui</span></label><label><input type="radio" name="bf" value="1"><span>Non, c'est la première fois</span></label></div></div>

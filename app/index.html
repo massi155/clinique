@@ -15,7 +15,7 @@
   <section class="hero">
     <div class="in">
       <h1>Votre médecin, au bon moment.</h1>
-      <p>Réservez une consultation au cabinet ou en visio, sans attendre au téléphone. Confirmation immédiate et rappel la veille.</p>
+      <p>Réservez une consultation au cabinet, ou parlez à un médecin en visio <b>gratuitement</b>. Confirmation immédiate et rappel la veille.</p>
       <form class="searchbar" id="sForm" role="search" autocomplete="off">
         <div class="sf">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -38,9 +38,15 @@
   <div class="page" style="padding-top:0">
     <div class="trust" id="trust">
       <div class="card"><span class="kpi"><span class="ic-w" data-i="clock"></span></span><div><h3>Réservation en 1 minute</h3><p class="small muted">Créneaux à jour en temps réel, sans double réservation.</p></div></div>
-      <div class="card"><span class="kpi"><span class="ic-w" data-i="video"></span></span><div><h3>Cabinet ou visio</h3><p class="small muted">Téléconsultation sécurisée directement depuis votre navigateur.</p></div></div>
+      <div class="card"><span class="kpi"><span class="ic-w" data-i="video"></span></span><div><h3>Visio gratuite</h3><p class="small muted">Téléconsultation sécurisée et gratuite, directement depuis votre navigateur.</p></div></div>
       <div class="card"><span class="kpi"><span class="ic-w" data-i="bell"></span></span><div><h3>Rappels automatiques</h3><p class="small muted">Confirmation, modification et rappel la veille de votre RDV.</p></div></div>
     </div>
+
+    <section class="visio-cta card">
+      <span class="kpi"><span class="ic-w" data-i="video"></span></span>
+      <div class="grow"><h2>Besoin d'un médecin maintenant ?</h2><p class="muted">Visio à la demande avec un médecin disponible de la clinique. <b class="free">Gratuite</b>, sans rendez-vous.</p></div>
+      <a class="btn" href="patient.html">Lancer une visio gratuite</a>
+    </section>
 
     <div class="results-head">
       <div class="grow"><h2 id="rTitle">Nos médecins</h2><p class="small muted" id="rSub" aria-live="polite"></p></div>
@@ -53,7 +59,7 @@
       <select class="select" id="fSpe" style="width:auto;min-height:36px" aria-label="Spécialité"><option value="">Toutes les spécialités</option></select>
       <button type="button" class="chip" data-f="d3" aria-pressed="false">Disponible sous 3 jours</button>
       <button type="button" class="chip" data-f="d7" aria-pressed="false">Cette semaine</button>
-      <button type="button" class="chip" data-f="visio" aria-pressed="false">Téléconsultation</button>
+      <button type="button" class="chip" data-f="visio" aria-pressed="false">Visio gratuite</button>
       <button type="button" class="chip" data-f="s1" aria-pressed="false">Conventionné CNAS</button>
       <button type="button" class="link small" id="reset" hidden>Effacer les filtres</button>
     </div>

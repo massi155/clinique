@@ -298,7 +298,7 @@
         </div></section>
       <section class="card"><h2>Tarifs</h2><div class="form-grid" style="margin-top:14px">
           <div class="field"><label for="dpPc">Consultation au cabinet (DA)</label><input class="input" id="dpPc" type="number" min="0" max="100000" step="100" value="${d.price_cabinet ?? ''}"></div>
-          <div class="field"><label for="dpPv">Téléconsultation (DA)</label><input class="input" id="dpPv" type="number" min="0" max="100000" step="100" value="${d.price_visio ?? ''}"></div>
+          <div class="field"><label>Téléconsultation</label><p class="input free" style="display:flex;align-items:center">Gratuite pour les patients</p></div>
           <div class="field"><label for="dpSec">Conventionnement</label><select class="select" id="dpSec">${['Conventionné CNAS', 'Conventionné CASNOS', 'Non conventionné'].map((x) => `<option ${d.sector === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
           <div class="field"><span class="lbl">Carte Chifa</span><label class="check"><input type="checkbox" id="dpVit" ${d.accepts_vitale ? 'checked' : ''}><span>Carte Chifa acceptée</span></label></div>
         </div></section>
@@ -321,7 +321,7 @@
       const num = (v) => (v === '' ? null : Math.max(0, Math.min(100000, Math.round(+v))));
       const v = { name: $('dpName').value.trim(), specialty: $('dpSpe').value, bio: $('dpBio').value.trim() || null, diplomas: $('dpDip').value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 20), experience: $('dpExp').value.trim() || null,
         languages: $('dpLang').value.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 10), address: $('dpAddr').value.trim() || null, postal_code: $('dpCp').value.trim() || null, city: $('dpCity').value.trim() || null, room: $('dpRoom').value.trim() || null,
-        lat, lng, price_cabinet: num($('dpPc').value), price_visio: num($('dpPv').value), sector: $('dpSec').value, accepts_vitale: $('dpVit').checked };
+        lat, lng, price_cabinet: num($('dpPc').value), price_visio: 0, sector: $('dpSec').value, accepts_vitale: $('dpVit').checked };
       if (v.name.length < 3) { $('dpErr').textContent = 'Indiquez le nom affiché.'; return; }
       if (v.postal_code && !/^\d{5}$/.test(v.postal_code)) { $('dpErr').textContent = 'Code postal invalide (5 chiffres).'; return; }
       const { data, error } = await sb.from('doctors').update(v).eq('id', d.id).select().single();

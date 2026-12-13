@@ -105,7 +105,7 @@
   ch.on('presence', { event: 'join' }, ({ key }) => {
     if (key.endsWith(user.id) || ended) return;
     if (!isPatient && otherIsPatient(key)) makeOffer();
-    if (isPatient && !otherIsPatient(key)) setState('Le médecin arrive…');
+    if (isPatient && !otherIsPatient(key) && !(pc && pc.connectionState === 'connected')) setState('Le médecin arrive…');
   });
   ch.on('presence', { event: 'leave' }, ({ key }) => {
     if (key.endsWith(user.id) || ended || others().length) return;

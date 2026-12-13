@@ -67,7 +67,7 @@
         ${isPatient ? `<button class="fav" data-id="${d.id}" aria-pressed="${favs.has(d.id)}" aria-label="${favs.has(d.id) ? 'Retirer des' : 'Ajouter aux'} favoris">${ic('heart')}</button>` : ''}</div>
       <div class="meta">
         <span>${ic('pin', 'sm')}<span>${esc([d.address, [d.postal_code, d.city].filter(Boolean).join(' ')].filter(Boolean).join(', ') || 'Clinique Lumen')}${d.distance_km != null ? ` · <b>${d.distance_km} km</b>` : ''}</span></span>
-        <span>${ic('euro', 'sm')}<span>Consultation ${euro(d.price_cabinet)}${d.visio && d.price_visio ? ` · visio ${euro(d.price_visio)}` : ''} · ${esc(d.sector || '')}</span></span>
+        <span>${ic('euro', 'sm')}<span>Consultation ${euro(d.price_cabinet)}${d.visio ? ' · visio gratuite' : ''} · ${esc(d.sector || '')}</span></span>
         ${d.languages && d.languages.length ? `<span>${ic('lang', 'sm')}<span>${esc(d.languages.join(', '))}</span></span>` : ''}
       </div>
       <div class="row">${d.visio ? `<span class="badge violet">${ic('video', 'sm')}Visio</span>` : ''}${d.slots_7d ? `<span class="badge green">${d.slots_7d} créneaux cette semaine</span>` : ''}</div>
