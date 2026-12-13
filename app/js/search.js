@@ -4,6 +4,16 @@
   mountHeader({ me, active: 'index.html' }); mountFooter();
   qsa('[data-i]').forEach((e) => (e.innerHTML = ic(e.dataset.i)));
 
+  /* Bouton « visio gratuite » : adapté au rôle connecté (la visio à la demande est réservée aux patients). */
+  const vc = $('visioCta');
+  if (vc && me) {
+    if (me.profile.role === 'patient') vc.href = 'patient.html';
+    else {
+      vc.href = 'pro.html#visio'; vc.textContent = 'Voir les demandes de visio';
+      vc.parentElement.querySelector('.grow').insertAdjacentHTML('beforeend', `<p class="small" style="margin-top:6px;color:var(--amber)">Vous êtes connecté en ${esc((ROLE[me.profile.role] || '').toLowerCase())}. Pour demander une visio, utilisez un compte patient (par exemple dans une fenêtre de navigation privée).</p>`);
+    }
+  }
+
   const url = new URLSearchParams(location.search);
   const st = { q: url.get('q') || '', city: url.get('ville') || '', spe: url.get('spe') || '', f: new Set(), sort: 'score', lat: null, lng: null };
   $('q').value = st.q; $('city').value = st.city;
