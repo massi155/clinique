@@ -55,7 +55,17 @@
 
   /* ---------- WebRTC ---------- */
   let pc = null, pending = [], ended = false, screen = null;
-  const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+  /* Serveurs ICE. STUN seul ne suffit pas entre la 4G et une box : il faut un relais TURN.
+     Relais Metered (offre gratuite) : renseigner TURN_APP (ex. « clinique.metered.live ») et TURN_KEY,
+     la clé « front-end safe » d'un identifiant TURN (elle ne sert qu'à récupérer les serveurs). */
+  const TURN_APP = '', TURN_KEY = '';
+  const ICE = { iceServers: [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }] };
+  if (TURN_APP && TURN_KEY) {
+    try {
+      const r = await fetch(`https://${TURN_APP}/api/v1/turn/credentials?apiKey=${encodeURIComponent(TURN_KEY)}`);
+      if (r.ok) { const list = await r.json(); if (Array.isArray(list) && list.length) ICE.iceServers = list; }
+    } catch (e) { console.warn('Relais TURN indisponible, connexion directe seulement', e); }
+  }
   const ch = sb.channel('room:' + id, { config: { private: true, presence: { key: profile.role + ':' + user.id }, broadcast: { self: false } } });
   const send = (event, payload) => ch.send({ type: 'broadcast', event, payload });
 
