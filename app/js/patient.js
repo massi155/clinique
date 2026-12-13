@@ -133,7 +133,7 @@
       const c = $('vCancel'); if (c) c.onclick = async () => { if (!(await confirmDialog({ title: 'Annuler la demande de visio ?', text: 'Vous quitterez la file d\'attente.', ok: 'Annuler la demande', danger: true }))) return; const { error } = await sb.from('visio_requests').update({ status: 'cancelled' }).eq('id', visio.id); if (error) return toast(errMsg(error), true); toast('Demande annulée'); await loadVisio(); renderVisio(); };
       return;
     }
-    box.innerHTML = `<p class="small muted">Décrivez votre besoin : un médecin disponible vous rejoint en vidéo. En cas d'urgence vitale, appelez le <b>15</b> ou le <b>112</b>.</p>
+    box.innerHTML = `<p class="small muted">Décrivez votre besoin : un médecin disponible vous rejoint en vidéo. En cas d'urgence vitale, appelez la Protection civile au <b>14</b>.</p>
       <form id="vForm" class="stack" style="margin-top:12px"><div class="field"><label for="vReason">Motif</label><textarea class="textarea" id="vReason" maxlength="500" placeholder="Ex. fièvre depuis hier chez mon enfant de 4 ans" required></textarea></div>
       <div class="row">${['Fièvre', 'Mal de gorge', 'Renouvellement d\'ordonnance', 'Problème de peau'].map((t) => `<button type="button" class="chip" data-r="${esc(t)}">${esc(t)}</button>`).join('')}</div>
       <p class="err" id="vErr"></p><button class="btn" type="submit" id="vBtn">${ic('video')}Demander une visio maintenant</button></form>`;

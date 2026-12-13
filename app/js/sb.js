@@ -1,8 +1,8 @@
 /* Clinique Lumen — client Supabase et composants partagés par toutes les pages. */
-const SB_URL = 'https://piahzjnfxzgmcpcfoaxc.supabase.co';
-const SB_KEY = 'sb_publishable_HUQ26oOApzXvwT5PKyYpsw_uCvC5k_-'; // clé publique : les droits sont contrôlés par la base (RLS + fonctions)
+const SB_URL = 'https://ylwqbykdczhspngrpuze.supabase.co';
+const SB_KEY = 'sb_publishable_7Twm1oy-otyC7f3a2R8vPA_iDCZNN8I'; // clé publique : les droits sont contrôlés par la base (RLS + fonctions)
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
-const TZ = 'Europe/Paris';
+const TZ = 'Africa/Algiers';
 
 /* ---------- Outils ---------- */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +20,7 @@ const todayParis = () => parisDate(new Date());
 const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const isoDow = (iso) => { const g = new Date(iso + 'T12:00:00Z').getUTCDay(); return g === 0 ? 7 : g; };
 const dayLabel = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', ...o }).format(new Date(iso + 'T12:00:00Z'));
-/* Instant UTC correspondant à AAAA-MM-JJ HH:MM à Paris (gère l'heure d'été). */
+/* Instant UTC correspondant à AAAA-MM-JJ HH:MM à Alger. */
 function parisToUtc(iso, hm = '00:00') {
   const guess = new Date(iso + 'T' + hm + ':00Z');
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(guess);
@@ -31,7 +31,7 @@ function parisToUtc(iso, hm = '00:00') {
 const parisHM = (d) => { const t = fmtTime(d).split(':'); return +t[0] * 60 + +t[1]; };
 const ago = (d) => { const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 60000)); if (m < 1) return "à l'instant"; if (m < 60) return 'il y a ' + m + ' min'; if (m < 1440) return 'il y a ' + Math.floor(m / 60) + ' h'; return fmtShort(d); };
 const initials = (n) => String(n || '?').replace(/^Dr\.?\s+/i, '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-const euro = (n) => (n == null ? '—' : n + ' €');
+const euro = (n) => (n == null ? '—' : Number(n).toLocaleString('fr-FR') + ' DA');
 const debounce = (fn, ms = 200) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -52,7 +52,7 @@ const ICONS = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   chevL: '<path d="m15 18-6-6 6-6"/>', chevR: '<path d="m9 18 6-6-6-6"/>', chevD: '<path d="m6 9 6 6 6-6"/>',
-  euro: '<path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10h9M4 14h9"/>',
+  euro: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/>',
   out: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 0 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -220,7 +220,7 @@ function mountFooter() {
 }
 
 /* ---------- Créneaux ---------- */
-/* Créneaux libres (serveur) groupés par jour de Paris : { 'AAAA-MM-JJ': [Date…] } */
+/* Créneaux libres (serveur) groupés par jour (heure d'Alger) : { 'AAAA-MM-JJ': [Date…] } */
 async function loadSlots(doctorId, fromIso, days) {
   const { data, error } = await sb.rpc('available_slots', { p_from: fromIso, p_days: days, p_doctor: doctorId });
   if (error) throw error;

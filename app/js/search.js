@@ -33,7 +33,7 @@
     if (my !== seq) return;
     $('results').setAttribute('aria-busy', 'false');
     if (error) { $('results').innerHTML = `<div class="alert bad">${ic('alert')}<span>${esc(errMsg(error))}</span></div>`; return; }
-    rows = (data || []).filter((d) => !st.f.has('s1') || d.sector === 'Secteur 1');
+    rows = (data || []).filter((d) => !st.f.has('s1') || d.sector === 'Conventionné CNAS');
     paint();
     const qp = new URLSearchParams(); if (st.q) qp.set('q', st.q); if (st.city) qp.set('ville', st.city); if (st.spe) qp.set('spe', st.spe);
     history.replaceState(null, '', qp.toString() ? '?' + qp : location.pathname);

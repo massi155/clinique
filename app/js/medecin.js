@@ -32,7 +32,7 @@ const DEFAULT_MOTIFS = ['Première consultation', 'Consultation de suivi', 'Autr
 
   /* ---------- En-tête ---------- */
   $('dHead').innerHTML = `${docAvatar(d, 'lg')}<div class="grow"><h1 style="font-size:28px">${esc(d.name)}</h1><p class="muted" style="margin-top:4px">${esc(d.specialty)}${d.sector ? ' · ' + esc(d.sector) : ''}</p>
-    <div class="row" style="margin-top:10px">${d.visio ? `<span class="badge violet">${ic('video', 'sm')}Téléconsultation</span>` : ''}${d.accepts_vitale ? `<span class="badge blue">${ic('card', 'sm')}Carte Vitale acceptée</span>` : ''}${d.published ? '' : '<span class="badge amber">Profil non publié</span>'}</div></div>
+    <div class="row" style="margin-top:10px">${d.visio ? `<span class="badge violet">${ic('video', 'sm')}Téléconsultation</span>` : ''}${d.accepts_vitale ? `<span class="badge blue">${ic('card', 'sm')}Carte Chifa acceptée</span>` : ''}${d.published ? '' : '<span class="badge amber">Profil non publié</span>'}</div></div>
     <div class="row">${isPatient ? `<button class="btn sec" id="favBtn" aria-pressed="${fav}">${ic('heart')}<span>${fav ? 'Dans mes favoris' : 'Ajouter aux favoris'}</span></button>` : ''}</div>`;
 
   /* ---------- Corps ---------- */
@@ -48,7 +48,7 @@ const DEFAULT_MOTIFS = ['Première consultation', 'Consultation de suivi', 'Autr
     <section class="card"><h2>Tarifs</h2>
       <div class="price"><span>Consultation au cabinet</span><b>${euro(d.price_cabinet)}</b></div>
       ${d.visio ? `<div class="price"><span>Téléconsultation</span><b>${euro(d.price_visio)}</b></div>` : ''}
-      <p class="hint" style="margin-top:10px">${esc(d.sector || '')}${d.accepts_vitale ? ' · Carte Vitale acceptée' : ''}. Tarifs indicatifs de démonstration.</p></section>
+      <p class="hint" style="margin-top:10px">${esc(d.sector || '')}${d.accepts_vitale ? ' · Carte Chifa acceptée' : ''}. Tarifs indicatifs de démonstration.</p></section>
     <section class="card"><h2>Adresse et accès</h2>
       <div class="facts"><div><span class="ic-w">${ic('pin')}</span><div><b>${esc(addr || 'Clinique Lumen')}</b>${d.room ? `<p class="small muted">${esc(d.room)}</p>` : ''}
       ${d.lat ? `<a class="small" href="https://www.openstreetmap.org/?mlat=${+d.lat}&mlon=${+d.lng}#map=17/${+d.lat}/${+d.lng}" target="_blank" rel="noopener">Voir le plan et l'itinéraire</a>` : ''}</div></div></div></section>
@@ -111,7 +111,7 @@ const DEFAULT_MOTIFS = ['Première consultation', 'Consultation de suivi', 'Autr
     const m = modal({
       title: a.status === 'confirmed' ? 'C\'est réservé !' : 'Demande envoyée',
       body: `<div class="empty" style="padding:8px 0"><div class="ic-w" style="background:var(--green-50);color:var(--green)">${ic('check', 'lg')}</div><b>${esc(d.name)} · ${esc(fmtFull(a.starts_at))}</b><p class="small">${bm === 'visio' ? 'Téléconsultation : le lien sera dans « Mes rendez-vous ».' : esc(addr)}</p>${a.status === 'pending' ? '<p class="small">Ce médecin confirme lui-même ses rendez-vous : vous serez prévenu(e) dès sa réponse.</p>' : ''}</div>
-        <div class="alert">${ic('info')}<span class="small">À apporter : carte Vitale, ordonnances et résultats récents, carnet de santé pour un enfant.</span></div>`,
+        <div class="alert">${ic('info')}<span class="small">À apporter : carte Chifa, pièce d'identité, ordonnances et résultats récents, carnet de santé pour un enfant.</span></div>`,
       foot: `<button class="btn sec" id="ics" type="button">${ic('download')}Ajouter à mon agenda</button><a class="btn" href="patient.html#rdv">Voir mes rendez-vous</a>`,
     });
     qs('#ics', m.el).onclick = () => downloadIcs(a, d);

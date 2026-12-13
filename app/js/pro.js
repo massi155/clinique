@@ -294,13 +294,13 @@
           <div class="field"><label for="dpCp">Code postal</label><input class="input" id="dpCp" value="${esc(d.postal_code || '')}" maxlength="10" inputmode="numeric"></div>
           <div class="field"><label for="dpCity">Ville</label><input class="input" id="dpCity" value="${esc(d.city || '')}" maxlength="80"></div>
           <div class="field"><label for="dpRoom">Salle / accès</label><input class="input" id="dpRoom" value="${esc(d.room || '')}" maxlength="80" placeholder="Ex. 2e étage, salle 3"></div>
-          <div class="field"><label for="dpGeo">Coordonnées GPS <span class="muted">(facultatif, « lat, lng »)</span></label><input class="input" id="dpGeo" value="${d.lat != null ? esc(d.lat + ', ' + d.lng) : ''}" placeholder="45.76, 4.85"></div>
+          <div class="field"><label for="dpGeo">Coordonnées GPS <span class="muted">(facultatif, « lat, lng »)</span></label><input class="input" id="dpGeo" value="${d.lat != null ? esc(d.lat + ', ' + d.lng) : ''}" placeholder="36.75, 3.03"></div>
         </div></section>
       <section class="card"><h2>Tarifs</h2><div class="form-grid" style="margin-top:14px">
-          <div class="field"><label for="dpPc">Consultation au cabinet (€)</label><input class="input" id="dpPc" type="number" min="0" max="1000" value="${d.price_cabinet ?? ''}"></div>
-          <div class="field"><label for="dpPv">Téléconsultation (€)</label><input class="input" id="dpPv" type="number" min="0" max="1000" value="${d.price_visio ?? ''}"></div>
-          <div class="field"><label for="dpSec">Conventionnement</label><select class="select" id="dpSec">${['Secteur 1', 'Secteur 2', 'Non conventionné'].map((x) => `<option ${d.sector === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
-          <div class="field"><span class="lbl">Carte Vitale</span><label class="check"><input type="checkbox" id="dpVit" ${d.accepts_vitale ? 'checked' : ''}><span>Carte Vitale acceptée</span></label></div>
+          <div class="field"><label for="dpPc">Consultation au cabinet (DA)</label><input class="input" id="dpPc" type="number" min="0" max="100000" step="100" value="${d.price_cabinet ?? ''}"></div>
+          <div class="field"><label for="dpPv">Téléconsultation (DA)</label><input class="input" id="dpPv" type="number" min="0" max="100000" step="100" value="${d.price_visio ?? ''}"></div>
+          <div class="field"><label for="dpSec">Conventionnement</label><select class="select" id="dpSec">${['Conventionné CNAS', 'Conventionné CASNOS', 'Non conventionné'].map((x) => `<option ${d.sector === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+          <div class="field"><span class="lbl">Carte Chifa</span><label class="check"><input type="checkbox" id="dpVit" ${d.accepts_vitale ? 'checked' : ''}><span>Carte Chifa acceptée</span></label></div>
         </div></section>
       <p class="err" id="dpErr"></p><div class="row"><button class="btn lg" id="dpSave">Enregistrer le profil</button>${d.published ? '<span class="badge green">Profil publié</span>' : '<span class="badge amber">Non publié : en attente de validation par un administrateur</span>'}</div></form>`;
     $('dpPhoto').onchange = async (e) => {
@@ -318,7 +318,7 @@
     $('dpForm').onsubmit = (e) => { e.preventDefault(); busy($('dpSave'), async () => {
       const geo = $('dpGeo').value.trim(); let lat = null, lng = null;
       if (geo) { const m = geo.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,;]\s*(-?\d{1,3}(?:\.\d+)?)$/); if (!m || Math.abs(+m[1]) > 90 || Math.abs(+m[2]) > 180) { $('dpErr').textContent = 'Coordonnées GPS invalides (format : 45.76, 4.85).'; return; } lat = +m[1]; lng = +m[2]; }
-      const num = (v) => (v === '' ? null : Math.max(0, Math.min(1000, Math.round(+v))));
+      const num = (v) => (v === '' ? null : Math.max(0, Math.min(100000, Math.round(+v))));
       const v = { name: $('dpName').value.trim(), specialty: $('dpSpe').value, bio: $('dpBio').value.trim() || null, diplomas: $('dpDip').value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 20), experience: $('dpExp').value.trim() || null,
         languages: $('dpLang').value.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 10), address: $('dpAddr').value.trim() || null, postal_code: $('dpCp').value.trim() || null, city: $('dpCity').value.trim() || null, room: $('dpRoom').value.trim() || null,
         lat, lng, price_cabinet: num($('dpPc').value), price_visio: num($('dpPv').value), sector: $('dpSec').value, accepts_vitale: $('dpVit').checked };
